@@ -5,6 +5,12 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 public class HelloController {
 
+    //dynamic routing is made possible by using pathvariable annotation
+    @GetMapping("/hello/{name}/show")
+    public HelloResponse helloParam(@PathVariable String name){
+        return new HelloResponse("Hello, " + name);
+    }
+
     @GetMapping("/hello")
     public HelloResponse hello(){
         return new HelloResponse("Hello, World!");
